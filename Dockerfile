@@ -1,7 +1,7 @@
-# Pinned by digest, so the Node.js base changes only when this line does; move it to a newer node:24
+# Pinned by digest, so the Node.js base changes only when this line does; move it to a newer node:26
 # release deliberately, reading the new digest from the registry. The apt packages and the npm
 # globals below still resolve at each build, the npm globals subject to the release cooldown.
-FROM node:24.22.1@sha256:6449e19d8184d84062525b6a7524def03146c2cb04a7f08b076680d0e8e4240a
+FROM node:26.13.0@sha256:6d2c7d5d074bf72f81ddc252b4fbb5d625bc028eeda49cb4b8c2ff8eda1ee617
 
 ENV DEVCONTAINER=true
 ENV NODE_ENV=development
@@ -65,7 +65,8 @@ ENV PATH="${NPM_GLOBAL_DIR}/bin:/home/node/.local/bin:$PATH"
 # pins while its image builds (`RUN pnpm --version`), so throwaway dev containers don't
 # depend on the network/DNS to provision pnpm on first use.
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN corepack enable
+RUN npm install --global --prefix=/usr/local --ignore-scripts --min-release-age=3 corepack@0.36.0 \
+  && corepack enable
 
 # Brings a project's node_modules volume up to date with its manifests before each command;
 # see the script. Projects on other bases copy it from this image (`COPY --from`).
@@ -74,7 +75,7 @@ COPY --chmod=755 sync-dependencies /usr/local/bin/sync-dependencies
 # Install npm-check-updates, which the projects' dependency update scripts run, as the node user,
 # through npm, so the release cooldown above applies. Coding agents run on the host, not in here.
 USER node
-RUN npm install -g npm-check-updates \
+RUN npm install -g npm-check-updates@23.1.1 \
   && ncu --version \
   && npm cache clean --force
 
