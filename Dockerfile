@@ -1,7 +1,7 @@
 # Pinned by digest, so the Node.js base changes only when this line does; move it to a newer node:26
 # release deliberately, reading the new digest from the registry. The apt packages and the npm
 # globals below still resolve at each build, the npm globals subject to the release cooldown.
-FROM node:26.13.0@sha256:6d2c7d5d074bf72f81ddc252b4fbb5d625bc028eeda49cb4b8c2ff8eda1ee617
+FROM node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff
 
 ENV DEVCONTAINER=true
 ENV NODE_ENV=development
